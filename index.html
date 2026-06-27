@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="icon" href="icon.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spark of Fortune</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0d0f;
+      color: #e8e6e1;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 64px;
+    }
+
+    .badge {
+      background: #1e1e24;
+      border: 1px solid #2e2e3a;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fff 40%, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 15px;
+      text-align: center;
+      max-width: 440px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    /* ── App header (logo + title) ── */
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .app-logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #141418;
+      border: 1px solid #1e1e28;
+      flex-shrink: 0;
+    }
+
+    .app-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-title-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .app-title-group h1 {
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    .app-title-group .subtitle {
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 520px) {
+      .app-header { flex-direction: column; align-items: flex-start; }
+      .app-title-group h1 { font-size: 1.8rem; }
+    }
+
+    /* ── Screenshot gallery — portrait like Play Store ── */
+    .gallery-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 12px;
+      align-self: flex-start;
+      max-width: 760px;
+      width: 100%;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      max-width: 760px;
+      margin-bottom: 40px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .gallery::-webkit-scrollbar { height: 4px; }
+    .gallery::-webkit-scrollbar-track { background: #111; }
+    .gallery::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+    .img-slot {
+      flex: 0 0 auto;
+      width: 160px;
+      aspect-ratio: 9/16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141418;
+      border: 1px solid #1e1e28;
+    }
+
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Info card ── */
+    .card {
+      background: #111115;
+      border: 1px solid #1e1e28;
+      border-radius: 16px;
+      padding: 24px 28px;
+      width: 100%;
+      max-width: 760px;
+      margin-bottom: 32px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .info-item { flex: 1; min-width: 100px; }
+
+    .info-item .label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .info-item .value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #d1cfcb;
+    }
+
+    /* ── Download button ── */
+    .dl-wrap {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      width: 100%;
+      max-width: 340px;
+      justify-content: center;
+    }
+
+    .btn-download:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-download:active { transform: translateY(0); }
+
+    .btn-download svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .dl-note { font-size: 12px; color: #555; }
+
+    @media (max-width: 520px) {
+      .img-slot { width: 130px; }
+      .card { padding: 18px; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="badge">🎮 Game Download Page</div>
+
+  <div class="app-header">
+    <!-- GANTI src dengan file logo kamu (misal: logo.png) -->
+    <div class="app-logo">
+      <img src="icon.png" alt="Logo Game">
+    </div>
+    <div class="app-title-group">
+      <h1>Spark of Fortune</h1>
+      <p class="subtitle">Spark of Fortune is a fast-paced arcade game where every tap lights up glowing lanterns and unlocks your fortune. Challenge your reflexes, build powerful combos, and chase high scores in a beautifully crafted oriental-inspired world. Easy to play, hard to master—ignite your luck and become the master of fortune!.</p>
+    </div>
+  </div>
+
+  <div class="gallery-label" style="margin-top:28px;">📸 Screenshot Gameplay</div>
+  <div class="gallery">
+    <!-- GANTI src dengan path/nama file gambar kamu -->
+    <div class="img-slot"><img src="preview 1.png" alt="Screenshot 1"></div>
+    <div class="img-slot"><img src="preview 2.png" alt="Screenshot 2"></div>
+    <div class="img-slot"><img src="preview 3.png" alt="Screenshot 3"></div>
+  </div>
+
+  <div class="card">
+    <div class="info-item">
+      <div class="label">Versi</div>
+      <div class="value">v1.0.0</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Platform</div>
+      <div class="value">Android</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Ukuran</div>
+      <div class="value">45 MB</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Pemain</div>
+      <div class="value">1.000+</div>
+    </div>
+  </div>
+
+  <div class="dl-wrap">
+    <!-- GANTI href dengan nama file APK kamu, taruh 1 folder sama html ini -->
+    <a class="btn-download" href="Spark_of_Fortune.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download Sekarang
+    </a>
+    <span class="dl-note">Gratis · Tidak ada iklan</span>
+  </div>
+
+</body>
+</html>
